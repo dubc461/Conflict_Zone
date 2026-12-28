@@ -1,0 +1,68 @@
+name: Windows build and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v[0-9]*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  launcher:
+    runs-on: windows-2022
+    timeout-minutes: 15
+    steps:
+      - name: Get source archive for this commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 "https://codeload.github.com/$GITHUB_REPOSITORY/tar.gz/$GITHUB_SHA" |
+            tar -xz --strip-components=1
+      - name: Build and run offline UI tests
+        shell: powershell
+        run: .\build\build.ps1 -Test
+      - name: Save tested launcher
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: launcher
+          path: dist/ConflictZone_LaunchCN.exe
+          if-no-files-found: error
+          retention-days: 7
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: launcher
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: launcher
+          path: dist
+      - name: Publish tested launcher
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cd dist
+          exe=ConflictZone_LaunchCN.exe
+          sha256sum "$exe" > "$exe.sha256"
+          cat > notes.md <<NOTES
+          下载 **$exe**，在 Windows 上运行。适用于《战争启示录》（Conflict Zone）英文版 1.5。
+
+          请自行准备英文版游戏光盘镜像和官方英文版 1.5 升级包。如需图形兼容层，请另备 dgVoodoo2 v2.87.8。
+
+          [安装与还原说明](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/README.md) · [第三方组件与资源](https://github.com/$GITHUB_REPOSITORY/blob/$GITHUB_SHA/THIRD_PARTY_NOTICES.md)
+
+          SHA-256  $(cut -d' ' -f1 "$exe.sha256")
+          NOTES
+          gh release create "$GITHUB_REF_NAME" "$exe" "$exe.sha256" \
+            --repo "$GITHUB_REPOSITORY" --verify-tag \
+            --title "《战争启示录》简体中文启动器与补丁 $GITHUB_REF_NAME" --notes-file notes.md
