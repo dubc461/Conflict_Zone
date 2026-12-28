@@ -1,4 +1,4 @@
-<Project DefaultTargets="Compile" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+<Project ToolsVersion="4.0" DefaultTargets="Compile" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <UsingTask TaskName="Microsoft.Build.Tasks.Windows.MarkupCompilePass1" AssemblyFile="$(MSBuildBinPath)\WPF\PresentationBuildTasks.dll" />
   <ItemGroup>
     <Ref Include="$(MSBuildBinPath)\System.dll;$(MSBuildBinPath)\System.Xaml.dll;$(MSBuildBinPath)\WPF\WindowsBase.dll;$(MSBuildBinPath)\WPF\PresentationCore.dll;$(MSBuildBinPath)\WPF\PresentationFramework.dll" />
