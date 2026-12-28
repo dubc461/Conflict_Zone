@@ -1,0 +1,10 @@
+<Project DefaultTargets="Compile" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <UsingTask TaskName="Microsoft.Build.Tasks.Windows.MarkupCompilePass1" AssemblyFile="$(MSBuildBinPath)\WPF\PresentationBuildTasks.dll" />
+  <ItemGroup>
+    <Ref Include="$(MSBuildBinPath)\System.dll;$(MSBuildBinPath)\System.Xaml.dll;$(MSBuildBinPath)\WPF\WindowsBase.dll;$(MSBuildBinPath)\WPF\PresentationCore.dll;$(MSBuildBinPath)\WPF\PresentationFramework.dll" />
+    <Page Include="LauncherWindow.xaml"/>
+  </ItemGroup>
+  <Target Name="Compile">
+    <MarkupCompilePass1 AssemblyName="ConflictZone_LaunchCN" OutputType="winexe" Language="C#" LanguageSourceExtension=".cs" SourceCodeFiles="" OutputPath="obj\" References="@(Ref)" PageMarkup="@(Page)" />
+  </Target>
+</Project>

@@ -1,0 +1,9 @@
+/build/_work-*/
+/doc/
+/docs/
+/dist/
+/Patch/
+
+/assets/compat_arm64_chpe_x86/
+/assets/compat_x86/
+/assets/files/dgVoodooCpl.exe

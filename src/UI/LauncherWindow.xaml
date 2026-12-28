@@ -1,0 +1,1122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      Background="#F3F5F9">
+  <Grid.Resources>
+    <BooleanToVisibilityConverter x:Key="BoolVisibility"/>
+    <FontFamily x:Key="IconFont">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <!-- Card -->
+    <Style x:Key="CardShadow" TargetType="Border">
+      <Setter Property="Background" Value="#0C0F172A"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="RenderTransform">
+        <Setter.Value>
+          <TranslateTransform Y="2"/>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Card" TargetType="Border">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#E2E8F0"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="CornerRadius" Value="10"/>
+      <Setter Property="Padding" Value="16,10,16,11"/>
+    </Style>
+    <Style x:Key="Icon" TargetType="TextBlock">
+      <Setter Property="FontFamily" Value="{StaticResource IconFont}"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="GroupTitle" TargetType="TextBlock">
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#0F172A"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="SectionMark" TargetType="Border">
+      <Setter Property="Width" Value="3"/>
+      <Setter Property="Height" Value="14"/>
+      <Setter Property="CornerRadius" Value="2"/>
+      <Setter Property="Background" Value="#2563EB"/>
+      <Setter Property="Margin" Value="0,0,9,0"/>
+    </Style>
+    <Style x:Key="StepBadge" TargetType="Border">
+      <Setter Property="Width" Value="22"/>
+      <Setter Property="Height" Value="22"/>
+      <Setter Property="CornerRadius" Value="11"/>
+      <Setter Property="Background" Value="#DBEAFE"/>
+    </Style>
+    <Style x:Key="StepTitle" TargetType="TextBlock" BasedOn="{StaticResource GroupTitle}">
+      <Setter Property="Margin" Value="9,0,0,0"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Secondary" TargetType="TextBlock">
+      <Setter Property="Foreground" Value="#64748B"/>
+      <Setter Property="FontSize" Value="12"/>
+      <Setter Property="TextWrapping" Value="Wrap"/>
+    </Style>
+
+    <!-- Top Navigation Tab (RadioButton) -->
+    <Style x:Key="TopTab" TargetType="RadioButton">
+      <Setter Property="GroupName" Value="LauncherTabs"/>
+      <Setter Property="ClickMode" Value="Press"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Foreground" Value="#475569"/>
+      <Setter Property="FontSize" Value="13.5"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Height" Value="44"/>
+      <Setter Property="Margin" Value="0,0,6,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid x:Name="Root" Background="Transparent">
+              <Border x:Name="HoverBg" CornerRadius="7" Margin="0,6,0,6" Background="Transparent"/>
+              <ContentPresenter Margin="14,0,14,2" HorizontalAlignment="Center" VerticalAlignment="Center"
+                                TextElement.Foreground="{TemplateBinding Foreground}"/>
+              <Border x:Name="Indicator" Height="3" CornerRadius="1.5,1.5,0,0" Background="#2563EB"
+                      VerticalAlignment="Bottom" Margin="8,0,8,0" Visibility="Collapsed"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="HoverBg" Property="Background" Value="#F1F5F9"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter Property="Foreground" Value="#1D4ED8"/>
+                <Setter TargetName="Indicator" Property="Visibility" Value="Visible"/>
+                <Setter TargetName="HoverBg" Property="Background" Value="#EFF6FF"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Segmented selector -->
+    <Style x:Key="Segment" TargetType="RadioButton">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Foreground" Value="#475569"/>
+      <Setter Property="FontSize" Value="12.5"/>
+      <Setter Property="Padding" Value="8,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Bd" CornerRadius="6" Background="Transparent" Margin="3" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                TextElement.Foreground="{TemplateBinding Foreground}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#E2E8F0"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="White"/>
+                <Setter TargetName="Bd" Property="Effect">
+                  <Setter.Value>
+                    <DropShadowEffect BlurRadius="5" ShadowDepth="1" Direction="270" Opacity="0.16"/>
+                  </Setter.Value>
+                </Setter>
+                <Setter Property="Foreground" Value="#1D4ED8"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#60A5FA"/>
+                <Setter TargetName="Bd" Property="BorderThickness" Value="1"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Mission ListBoxItem -->
+    <Style x:Key="MissionItemStyle" TargetType="ListBoxItem">
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+      <Setter Property="Padding" Value="0"/>
+      <Setter Property="Margin" Value="0,0,4,5"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Border x:Name="Bd" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1.2"
+                    CornerRadius="8" Padding="10,7,12,7">
+              <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#F1F5F9"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#94A3B8"/>
+              </Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#EFF6FF"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#2563EB"/>
+                <Setter TargetName="Bd" Property="BorderThickness" Value="1.5"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Resolution preset card (RadioButton) -->
+    <Style x:Key="PresetTile" TargetType="RadioButton">
+      <Setter Property="GroupName" Value="Resolution"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Foreground" Value="#0F172A"/>
+      <Setter Property="Margin" Value="4"/>
+      <Setter Property="Height" Value="44"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Border x:Name="Bd" Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1.5"
+                    CornerRadius="8" Padding="6,4">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                TextElement.Foreground="{TemplateBinding Foreground}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#F1F5F9"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#94A3B8"/>
+              </Trigger>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bd" Property="Background" Value="#EFF6FF"/>
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#2563EB"/>
+                <Setter Property="Foreground" Value="#1D4ED8"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#60A5FA"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Path text box with watermark -->
+    <Style x:Key="PathBox" TargetType="TextBox">
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="#0F172A"/>
+      <Setter Property="CaretBrush" Value="#2563EB"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Bd" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="7">
+              <Grid Margin="11,0,8,0">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" Foreground="#94A3B8" FontSize="14" Margin="0,0,9,0"/>
+                <TextBlock x:Name="Watermark" Grid.Column="1" Text="{TemplateBinding Tag}" Foreground="#94A3B8"
+                           VerticalAlignment="Center" Visibility="Collapsed" IsHitTestVisible="False" TextTrimming="CharacterEllipsis"/>
+                <ScrollViewer x:Name="PART_ContentHost" Grid.Column="1" VerticalAlignment="Center" Focusable="False"/>
+              </Grid>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Text" Value="">
+                <Setter TargetName="Watermark" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#94A3B8"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#2563EB"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.6"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Inline numeric input box for custom resolution -->
+    <Style x:Key="NumBox" TargetType="TextBox">
+      <Setter Property="Width" Value="52"/>
+      <Setter Property="Height" Value="28"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Foreground" Value="#0F172A"/>
+      <Setter Property="CaretBrush" Value="#2563EB"/>
+      <Setter Property="HorizontalContentAlignment" Value="Center"/>
+      <Setter Property="MaxLength" Value="4"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="TextBox">
+            <Border x:Name="Bd" Background="White" BorderBrush="#CBD5E1" BorderThickness="1" CornerRadius="6">
+              <ScrollViewer x:Name="PART_ContentHost" VerticalAlignment="Center" HorizontalAlignment="Center" Focusable="False"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#94A3B8"/>
+              </Trigger>
+              <Trigger Property="IsKeyboardFocusWithin" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#2563EB"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Toggle switch -->
+    <Style x:Key="Toggle" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Background" Value="#2563EB"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Background="Transparent">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Border x:Name="Track" Width="40" Height="22" CornerRadius="11" Background="#CBD5E1"
+                      VerticalAlignment="Center" Margin="0,0,11,0">
+                <Ellipse x:Name="Thumb" Width="16" Height="16" Fill="White" HorizontalAlignment="Left" Margin="3,0">
+                  <Ellipse.Effect>
+                    <DropShadowEffect BlurRadius="3" ShadowDepth="1" Direction="270" Opacity="0.25"/>
+                  </Ellipse.Effect>
+                </Ellipse>
+              </Border>
+              <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Track" Property="Background"
+                        Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}"/>
+                <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Track" Property="Opacity" Value="0.88"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.5"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Compact toggle (Tab 1 options) -->
+    <Style x:Key="CompactToggle" TargetType="CheckBox">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Background" Value="#2563EB"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Background="Transparent">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+              </Grid.ColumnDefinitions>
+              <Border x:Name="Track" Width="34" Height="19" CornerRadius="9.5" Background="#CBD5E1"
+                      VerticalAlignment="Center" Margin="0,0,8,0">
+                <Ellipse x:Name="Thumb" Width="13" Height="13" Fill="White" HorizontalAlignment="Left" Margin="3,0">
+                  <Ellipse.Effect>
+                    <DropShadowEffect BlurRadius="2" ShadowDepth="1" Direction="270" Opacity="0.22"/>
+                  </Ellipse.Effect>
+                </Ellipse>
+              </Border>
+              <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Track" Property="Background"
+                        Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}"/>
+                <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Track" Property="Opacity" Value="0.88"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter Property="Opacity" Value="0.48"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Rounded progress bar -->
+    <Style x:Key="SlimProgress" TargetType="ProgressBar">
+      <Setter Property="Height" Value="8"/>
+      <Setter Property="Foreground" Value="#2563EB"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ProgressBar">
+            <Grid>
+              <Border x:Name="PART_Track" CornerRadius="4" Background="#E2E8F0"/>
+              <Border x:Name="PART_Indicator" CornerRadius="4" Background="{TemplateBinding Foreground}" HorizontalAlignment="Left"/>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Slim modern scrollbar -->
+    <Style x:Key="SlimScrollBar" TargetType="ScrollBar">
+      <Setter Property="Width" Value="8"/>
+      <Setter Property="MinWidth" Value="8"/>
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="Margin" Value="4,0,0,0"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Grid Background="Transparent">
+              <Track x:Name="PART_Track" IsDirectionReversed="True">
+                <Track.Thumb>
+                  <Thumb FocusVisualStyle="{x:Null}">
+                    <Thumb.Template>
+                      <ControlTemplate TargetType="Thumb">
+                        <Border x:Name="ThumbBd" CornerRadius="4" Background="#CBD5E1" Margin="1,2"/>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="ThumbBd" Property="Background" Value="#94A3B8"/>
+                          </Trigger>
+                          <Trigger Property="IsDragging" Value="True">
+                            <Setter TargetName="ThumbBd" Property="Background" Value="#64748B"/>
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </Thumb.Template>
+                  </Thumb>
+                </Track.Thumb>
+              </Track>
+            </Grid>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+
+    <!-- Buttons -->
+    <Style x:Key="BtnBase" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Height" Value="36"/>
+      <Setter Property="Padding" Value="15,0"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border x:Name="Bd" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="7" Padding="{TemplateBinding Padding}">
+              <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}"/>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsKeyboardFocused" Value="True">
+                <Setter TargetName="Bd" Property="BorderBrush" Value="#60A5FA"/>
+              </Trigger>
+              <Trigger Property="IsEnabled" Value="False">
+                <Setter TargetName="Bd" Property="Opacity" Value="0.45"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="PrimaryBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+      <Setter Property="Background" Value="#2563EB"/>
+      <Setter Property="BorderBrush" Value="#2563EB"/>
+      <Setter Property="Foreground" Value="White"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#1D4ED8"/>
+          <Setter Property="BorderBrush" Value="#1D4ED8"/>
+        </Trigger>
+        <Trigger Property="IsPressed" Value="True">
+          <Setter Property="Background" Value="#1E40AF"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="StepActionBtn" TargetType="Button" BasedOn="{StaticResource PrimaryBtn}">
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="FontSize" Value="12.5"/>
+    </Style>
+    <Style x:Key="SecondaryBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+      <Setter Property="Background" Value="White"/>
+      <Setter Property="BorderBrush" Value="#CBD5E1"/>
+      <Setter Property="Foreground" Value="#334155"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#F1F5F9"/>
+          <Setter Property="BorderBrush" Value="#94A3B8"/>
+        </Trigger>
+        <Trigger Property="IsPressed" Value="True">
+          <Setter Property="Background" Value="#E2E8F0"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="SmallSecondaryBtn" TargetType="Button" BasedOn="{StaticResource SecondaryBtn}">
+      <Setter Property="Height" Value="32"/>
+      <Setter Property="Padding" Value="12,0"/>
+      <Setter Property="FontSize" Value="12.5"/>
+    </Style>
+    <Style x:Key="BrowseButton" TargetType="Button" BasedOn="{StaticResource SmallSecondaryBtn}">
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="Margin" Value="6,0,0,0"/>
+      <Setter Property="Content" Value="浏览…"/>
+      <Setter Property="ContentTemplate">
+        <Setter.Value>
+          <DataTemplate>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Style="{StaticResource Icon}" Text="&#xE838;" FontSize="14" Margin="0,0,7,0"/>
+              <TextBlock Text="{Binding}" VerticalAlignment="Center"/>
+            </StackPanel>
+          </DataTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="LoadMissionBtn" TargetType="Button" BasedOn="{StaticResource SmallSecondaryBtn}">
+      <Setter Property="Height" Value="30"/>
+      <Setter Property="MinWidth" Value="72"/>
+      <Setter Property="Foreground" Value="#1D4ED8"/>
+      <Setter Property="BorderBrush" Value="#BFDBFE"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#DBEAFE"/>
+          <Setter Property="BorderBrush" Value="#60A5FA"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="DangerGhostBtn" TargetType="Button" BasedOn="{StaticResource BtnBase}">
+      <Setter Property="Background" Value="Transparent"/>
+      <Setter Property="BorderBrush" Value="#FECACA"/>
+      <Setter Property="Foreground" Value="#B91C1C"/>
+      <Style.Triggers>
+        <Trigger Property="IsMouseOver" Value="True">
+          <Setter Property="Background" Value="#FEF2F2"/>
+          <Setter Property="BorderBrush" Value="#FCA5A5"/>
+        </Trigger>
+        <Trigger Property="IsPressed" Value="True">
+          <Setter Property="Background" Value="#FEE2E2"/>
+        </Trigger>
+      </Style.Triggers>
+    </Style>
+    <Style x:Key="LinkBtn" TargetType="Button">
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Foreground" Value="#1D4ED8"/>
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <TextBlock x:Name="T" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                       Foreground="{TemplateBinding Foreground}" FontWeight="SemiBold" TextDecorations="Underline"/>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="T" Property="Foreground" Value="#1E3A8A"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <DataTemplate x:Key="MissionRow">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto"/>
+          <ColumnDefinition Width="*"/>
+          <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+        <Border MinWidth="56" Height="24" CornerRadius="6" Padding="8,0" Margin="0,0,12,0" VerticalAlignment="Center">
+          <Border.Style>
+            <Style TargetType="Border">
+              <Setter Property="Background" Value="#DBEAFE"/>
+              <Setter Property="TextElement.Foreground" Value="#1D4ED8"/>
+              <Style.Triggers>
+                <DataTrigger Binding="{Binding Faction}" Value="Ghost">
+                  <Setter Property="Background" Value="#FEE2E2"/>
+                  <Setter Property="TextElement.Foreground" Value="#B91C1C"/>
+                </DataTrigger>
+                <DataTrigger Binding="{Binding Faction}" Value="Other">
+                  <Setter Property="Background" Value="#E2E8F0"/>
+                  <Setter Property="TextElement.Foreground" Value="#475569"/>
+                </DataTrigger>
+              </Style.Triggers>
+            </Style>
+          </Border.Style>
+          <TextBlock Text="{Binding BadgeText}" FontSize="11.5" FontWeight="SemiBold"
+                     HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        </Border>
+        <StackPanel Grid.Column="1" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{Binding Title}" FontSize="13" FontWeight="SemiBold" Foreground="#0F172A"/>
+            <Border Background="#FFFBEB" BorderBrush="#FDE68A" BorderThickness="1" CornerRadius="4"
+                    Padding="5,0,5,1" Margin="7,0,0,0" VerticalAlignment="Center"
+                    Visibility="{Binding HasIntermission, Converter={StaticResource BoolVisibility}}">
+              <TextBlock Text="新闻" Foreground="#B45309" FontSize="10" FontWeight="SemiBold"/>
+            </Border>
+          </StackPanel>
+          <TextBlock Text="{Binding Subtitle}" Foreground="#64748B" FontSize="11.5" Margin="0,1,0,0" TextTrimming="CharacterEllipsis"/>
+        </StackPanel>
+        <Button Grid.Column="2" Content="载入" Style="{StaticResource LoadMissionBtn}" Margin="10,0,0,0"
+                AutomationProperties.Name="{Binding Title, StringFormat='载入「{0}」'}"
+                IsEnabled="{Binding IsEnabled, ElementName=LaunchBtn, FallbackValue=False}"/>
+      </Grid>
+    </DataTemplate>
+  </Grid.Resources>
+
+  <Grid.RowDefinitions>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="Auto"/>
+    <RowDefinition Height="*"/>
+    <RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+
+  <!-- ================= HEADER ================= -->
+  <Border x:Name="HeaderBanner" Grid.Row="0" Height="70">
+    <Border.Background>
+      <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+        <GradientStop Color="#0B1220" Offset="0"/>
+        <GradientStop Color="#14223B" Offset="1"/>
+      </LinearGradientBrush>
+    </Border.Background>
+    <Grid Margin="20,0,20,0">
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*"/>
+      </Grid.ColumnDefinitions>
+      <Border Width="44" Height="44" CornerRadius="10" Background="#1AFFFFFF" BorderBrush="#33FFFFFF" BorderThickness="1"
+              VerticalAlignment="Center" Margin="0,0,14,0">
+        <Image x:Name="AppIcon" Width="34" Height="34" RenderOptions.BitmapScalingMode="HighQuality"/>
+      </Border>
+      <StackPanel Grid.Column="1" VerticalAlignment="Center">
+        <TextBlock Text="CONFLICT ZONE" Foreground="#93C5FD" FontSize="10" FontWeight="SemiBold"/>
+        <TextBlock x:Name="HeroTitleText" Text="战争启示录 启动器" Foreground="White" FontSize="20" FontWeight="Bold" Margin="0,1,0,0"/>
+      </StackPanel>
+    </Grid>
+  </Border>
+
+  <!-- ================= TAB BAR ================= -->
+  <Border Grid.Row="1" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="18,0">
+    <Grid>
+      <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="Auto"/>
+        <ColumnDefinition Width="*"/>
+        <ColumnDefinition Width="Auto"/>
+      </Grid.ColumnDefinitions>
+      <StackPanel Grid.Column="0" Orientation="Horizontal">
+        <RadioButton x:Name="TabMissionBtn" Style="{StaticResource TopTab}" IsChecked="True">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE7FC;" FontSize="14" Margin="0,0,7,0"/>
+            <TextBlock x:Name="TabMissionText" Text="战役任务" VerticalAlignment="Center"/>
+          </StackPanel>
+        </RadioButton>
+        <RadioButton x:Name="TabDisplayBtn" Style="{StaticResource TopTab}">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE7F4;" FontSize="14" Margin="0,0,7,0"/>
+            <TextBlock x:Name="TabDisplayText" Text="画面设置" VerticalAlignment="Center"/>
+          </StackPanel>
+        </RadioButton>
+        <RadioButton x:Name="TabPatchBtn" Style="{StaticResource TopTab}">
+          <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+            <TextBlock Style="{StaticResource Icon}" Text="&#xE896;" FontSize="14" Margin="0,0,7,0"/>
+            <TextBlock x:Name="TabPatchText" Text="补丁安装" VerticalAlignment="Center"/>
+            <Ellipse x:Name="TabPatchDot" Width="6" Height="6" Fill="#F59E0B" VerticalAlignment="Center" Margin="6,0,0,0" Visibility="Collapsed"/>
+          </StackPanel>
+        </RadioButton>
+      </StackPanel>
+    </Grid>
+  </Border>
+
+  <!-- ================= CONTENT AREA ================= -->
+  <Grid Grid.Row="2">
+
+    <!-- ===== TAB 1: CAMPAIGN MISSIONS ===== -->
+    <Grid x:Name="MissionTabPanel" Margin="18,12,18,12" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="Auto"/>
+        <RowDefinition Height="*"/>
+      </Grid.RowDefinitions>
+
+      <!-- Notice when running outside patched game dir or patch not installed yet -->
+      <Border x:Name="NotInstalledNoticeBox" Grid.Row="0" CornerRadius="7" Background="#FFFBEB" BorderBrush="#FDE68A"
+              BorderThickness="1" Padding="10,6" Margin="0,0,0,8" Visibility="Collapsed">
+        <Grid>
+          <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+          </Grid.ColumnDefinitions>
+          <TextBlock Style="{StaticResource Icon}" Text="&#xE7BA;" Foreground="#B45309" FontSize="13.5" Margin="0,0,8,0"/>
+          <TextBlock x:Name="NotInstalledNoticeText" Text="请选择已安装汉化补丁的游戏目录，或先安装补丁。" Grid.Column="1" Foreground="#B45309" FontSize="12" FontWeight="SemiBold"
+                     VerticalAlignment="Center" TextTrimming="CharacterEllipsis"/>
+          <Button x:Name="GoToPatchLinkBtn" Content="前往补丁安装 →" Grid.Column="2" Style="{StaticResource LinkBtn}" Foreground="#B45309"
+                  FontSize="12" Margin="10,0,0,0" VerticalAlignment="Center"/>
+        </Grid>
+      </Border>
+
+      <!-- Campaign options -->
+      <Grid Grid.Row="1" Margin="0,0,0,10">
+        <Border Style="{StaticResource CardShadow}"/>
+        <Border Style="{StaticResource Card}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="Auto"/>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <StackPanel Orientation="Horizontal" Margin="0,0,12,0">
+              <Border Style="{StaticResource SectionMark}"/>
+              <TextBlock Text="难度" Style="{StaticResource GroupTitle}"/>
+            </StackPanel>
+            <Border Grid.Column="1" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1"
+                    CornerRadius="7" Height="28" Width="180">
+              <UniformGrid Rows="1">
+                <RadioButton x:Name="DiffEasyRadio" GroupName="Difficulty" Content="简单" Style="{StaticResource Segment}" FontSize="12" Padding="4,0"/>
+                <RadioButton x:Name="DiffNormalRadio" GroupName="Difficulty" Content="一般" Style="{StaticResource Segment}" FontSize="12" Padding="4,0" IsChecked="True"/>
+                <RadioButton x:Name="DiffHardRadio" GroupName="Difficulty" Content="困难" Style="{StaticResource Segment}" FontSize="12" Padding="4,0"/>
+              </UniformGrid>
+            </Border>
+            <CheckBox x:Name="CampaignModeToggle" ToolTip="开启后播放章节新闻播报并在胜利后可继续下一关；教学任务自动以独立模式载入" Grid.Column="2" Style="{StaticResource CompactToggle}"
+                      VerticalAlignment="Center" HorizontalAlignment="Center" Margin="12,0,10,0">
+              <TextBlock x:Name="CampaignModeText" Text="战役连续模式" Foreground="#334155" FontSize="12" VerticalAlignment="Center"/>
+            </CheckBox>
+            <CheckBox x:Name="UnlockAllToggle" ToolTip="在内存中解锁主菜单「重玩关卡」的全部 34 个战役任务，不修改存档文件" Grid.Column="3" Style="{StaticResource CompactToggle}"
+                      VerticalAlignment="Center">
+              <TextBlock x:Name="UnlockAllText" Text="解锁全部重玩关卡" Foreground="#334155" FontSize="12" VerticalAlignment="Center"/>
+            </CheckBox>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <!-- Mission picker -->
+      <Grid Grid.Row="2">
+        <Border Style="{StaticResource CardShadow}"/>
+        <Border Style="{StaticResource Card}">
+          <Grid>
+            <Grid.RowDefinitions>
+              <RowDefinition Height="Auto"/>
+              <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Faction filter bar -->
+            <Grid Grid.Row="0" Margin="0,0,0,9">
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <Border Grid.Column="0" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1"
+                      CornerRadius="8" Height="34">
+                <UniformGrid Rows="1">
+                  <RadioButton x:Name="FactionIcpRadio" GroupName="FactionFilter" Content="ICP 联合部队"
+                               Style="{StaticResource Segment}" IsChecked="True"/>
+                  <RadioButton x:Name="FactionGhostRadio" GroupName="FactionFilter" Content="GHOST 幽灵组织"
+                               Style="{StaticResource Segment}"/>
+                  <RadioButton x:Name="FactionOtherRadio" GroupName="FactionFilter" Content="教学任务"
+                               Style="{StaticResource Segment}"/>
+                </UniformGrid>
+              </Border>
+              <Border Grid.Column="1" CornerRadius="10" Background="#F1F5F9" Padding="10,4" VerticalAlignment="Center" Margin="10,0,0,0">
+                <TextBlock x:Name="FactionCountText" Foreground="#475569" FontSize="11.5" FontWeight="SemiBold"/>
+              </Border>
+            </Grid>
+
+            <!-- Scrollable Mission List -->
+            <ListBox x:Name="MissionList" Grid.Row="1" BorderThickness="0" Background="Transparent"
+                     ItemContainerStyle="{StaticResource MissionItemStyle}" ItemTemplate="{StaticResource MissionRow}"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                     ScrollViewer.VerticalScrollBarVisibility="Auto"
+                     ScrollViewer.CanContentScroll="True"
+                     VirtualizingPanel.IsVirtualizing="True" VirtualizingPanel.ScrollUnit="Pixel">
+              <ListBox.Resources>
+                <Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScrollBar}"/>
+              </ListBox.Resources>
+            </ListBox>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+
+    <!-- ===== TAB 2: DISPLAY & GRAPHICS SETTINGS ===== -->
+    <ScrollViewer x:Name="DisplayTabPanel" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                  Focusable="False" Visibility="Collapsed">
+      <ScrollViewer.Resources>
+        <Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScrollBar}"/>
+      </ScrollViewer.Resources>
+      <StackPanel Margin="18,12,18,12">
+
+      <!-- Card 1: Resolution Selector -->
+      <Grid Margin="0,0,0,10">
+        <Border Style="{StaticResource CardShadow}"/>
+        <Border Style="{StaticResource Card}">
+          <StackPanel>
+
+            <StackPanel Orientation="Horizontal">
+              <Border Style="{StaticResource SectionMark}"/>
+              <TextBlock Text="分辨率" Style="{StaticResource GroupTitle}"/>
+            </StackPanel>
+            <UniformGrid Columns="3" Margin="-4,8,-4,6">
+              <RadioButton x:Name="Res1024x768" Content="1024×768" Style="{StaticResource PresetTile}"/>
+              <RadioButton x:Name="Res1280x720" Content="1280×720" Style="{StaticResource PresetTile}"/>
+              <RadioButton x:Name="Res1280x960" Content="1280×960" Style="{StaticResource PresetTile}"/>
+              <RadioButton x:Name="Res1440x1080" Content="1440×1080" Style="{StaticResource PresetTile}"/>
+              <RadioButton x:Name="Res1600x900" Content="1600×900" Style="{StaticResource PresetTile}"/>
+              <RadioButton x:Name="Res1600x1200" Content="1600×1200" Style="{StaticResource PresetTile}"/>
+              <RadioButton x:Name="Res1920x1080" Style="{StaticResource PresetTile}">
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="1920×1080" VerticalAlignment="Center"/>
+                  <Border CornerRadius="5" Background="#DBEAFE" Margin="8,0,0,0" Padding="6,1">
+                    <TextBlock Text="推荐" FontSize="10.5" Foreground="#1D4ED8"/>
+                  </Border>
+                </StackPanel>
+              </RadioButton>
+              <RadioButton x:Name="Res1920x1200" Content="1920×1200" Style="{StaticResource PresetTile}"/>
+              <RadioButton x:Name="Res2560x1440" Content="2560×1440" Style="{StaticResource PresetTile}"/>
+            </UniformGrid>
+            <UniformGrid Columns="3" Margin="-4,0,-4,0">
+              <RadioButton x:Name="ResGame" Style="{StaticResource PresetTile}" Margin="4,0">
+                <TextBlock Text="跟随游戏内设置"/>
+              </RadioButton>
+              <Border x:Name="CustomRowBorder" Margin="4,0" Height="44" CornerRadius="8"
+                      Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1.5">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                  <RadioButton x:Name="ResCustom" Content="自定义" GroupName="Resolution" Cursor="Hand" FocusVisualStyle="{x:Null}"
+                               VerticalAlignment="Center" Margin="0,0,10,0">
+                    <RadioButton.Template>
+                      <ControlTemplate TargetType="RadioButton">
+                        <StackPanel Orientation="Horizontal" Background="Transparent" VerticalAlignment="Center">
+                          <Border x:Name="Outer" Width="16" Height="16" CornerRadius="8" BorderBrush="#94A3B8"
+                                  BorderThickness="1.5" Background="White" VerticalAlignment="Center" Margin="0,0,7,0">
+                            <Ellipse x:Name="Inner" Width="8" Height="8" Fill="#2563EB" Visibility="Collapsed"/>
+                          </Border>
+                          <TextBlock x:Name="Label" Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}"
+                                     FontSize="12.5" FontWeight="SemiBold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                        </StackPanel>
+                        <ControlTemplate.Triggers>
+                          <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="Outer" Property="BorderBrush" Value="#2563EB"/>
+                            <Setter TargetName="Inner" Property="Visibility" Value="Visible"/>
+                            <Setter TargetName="Label" Property="Foreground" Value="#1D4ED8"/>
+                          </Trigger>
+                          <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="Outer" Property="BorderBrush" Value="#2563EB"/>
+                          </Trigger>
+                        </ControlTemplate.Triggers>
+                      </ControlTemplate>
+                    </RadioButton.Template>
+                  </RadioButton>
+                  <TextBox x:Name="CustomWBox" ToolTip="宽度：640 – 3840" Style="{StaticResource NumBox}"/>
+                  <TextBlock Text="×" Foreground="#64748B" FontSize="13" FontWeight="SemiBold"
+                             VerticalAlignment="Center" Margin="5,0"/>
+                  <TextBox x:Name="CustomHBox" ToolTip="高度：480 – 2160" Style="{StaticResource NumBox}"/>
+                </StackPanel>
+              </Border>
+            </UniformGrid>
+
+            <!-- Dynamic Warning / Validation Notice -->
+            <Border x:Name="ResNoticeBox" CornerRadius="7" BorderThickness="1" Padding="10,6" Margin="0,8,0,0" Visibility="Collapsed">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock x:Name="ResNoticeIcon" Style="{StaticResource Icon}" FontSize="14" Margin="0,0,8,0"/>
+                <TextBlock x:Name="ResNoticeText" FontSize="12" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Border>
+          </StackPanel>
+        </Border>
+      </Grid>
+
+      <!-- Card 2: Graphics Toggles + Utilities -->
+      <Grid>
+        <Border Style="{StaticResource CardShadow}"/>
+        <Border Style="{StaticResource Card}">
+          <Grid>
+            <Grid.ColumnDefinitions>
+              <ColumnDefinition Width="*"/>
+              <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <CheckBox x:Name="PolishToggle" Style="{StaticResource Toggle}" HorizontalAlignment="Left"
+                      VerticalAlignment="Center" ToolTip="过场动画保持原比例，指针与菜单居中">
+              <TextBlock Text="画面细节打磨" FontSize="12.5" FontWeight="SemiBold" Foreground="#0F172A"/>
+            </CheckBox>
+            <Button x:Name="DgVoodooBtn" Grid.Column="1" ToolTipService.ShowOnDisabled="True"
+                    Width="{Binding ActualWidth, ElementName=Res2560x1440}" Height="44" Style="{StaticResource SecondaryBtn}">
+              <StackPanel Orientation="Horizontal">
+                <TextBlock Style="{StaticResource Icon}" Text="&#xE713;" FontSize="13" Margin="0,0,7,0"/>
+                <TextBlock x:Name="DgVoodooBtnText" Text="打开 dgVoodoo2 设置" VerticalAlignment="Center"/>
+              </StackPanel>
+            </Button>
+          </Grid>
+        </Border>
+      </Grid>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- ===== TAB 3: PATCH INSTALLER ===== -->
+    <Grid x:Name="PatchTabPanel" Visibility="Collapsed">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="*"/>
+        <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
+
+      <ScrollViewer x:Name="PatchScrollViewer" Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                    Focusable="False">
+        <ScrollViewer.Resources>
+          <Style TargetType="ScrollBar" BasedOn="{StaticResource SlimScrollBar}"/>
+        </ScrollViewer.Resources>
+        <StackPanel Margin="18,12,18,8" Grid.IsSharedSizeScope="True">
+
+          <!-- Step 1: Install -->
+          <Grid Margin="0,0,0,10">
+            <Border Style="{StaticResource CardShadow}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Border Style="{StaticResource StepBadge}">
+                    <TextBlock Text="1" Foreground="#1D4ED8" FontWeight="Bold" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <TextBlock x:Name="InstallStepTitle" Text="选择游戏目录" Style="{StaticResource StepTitle}"/>
+                </StackPanel>
+                <Grid Margin="31,6,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="SourceActions"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBox x:Name="DirBox" Style="{StaticResource PathBox}" Height="30" FontSize="12"
+                           Tag="选择游戏根目录"/>
+                  <Button x:Name="BrowseBtn" Grid.Column="1" Style="{StaticResource BrowseButton}"
+                          AutomationProperties.Name="浏览游戏目录" ToolTip="选择游戏根目录"/>
+                </Grid>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <!-- Step 2: Upgrade 1.5 -->
+          <Grid Margin="0,0,0,10">
+            <Border Style="{StaticResource CardShadow}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Border Style="{StaticResource StepBadge}">
+                    <TextBlock Text="2" Foreground="#1D4ED8" FontWeight="Bold" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <TextBlock x:Name="UpgradeStepTitle" Text="升级 1.5" Style="{StaticResource StepTitle}"/>
+                </StackPanel>
+                <Grid x:Name="UpdatePanel" Margin="31,6,0,0">
+                  <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto" SharedSizeGroup="SourceActions"/>
+                  </Grid.ColumnDefinitions>
+                  <TextBox x:Name="UpdatePath" Tag="含 files.bf 与 US.bf 的 Patch 目录" Style="{StaticResource PathBox}" FontSize="12" Height="30"/>
+                  <Button x:Name="UpdateBrowse" Grid.Column="1" Style="{StaticResource BrowseButton}"
+                          AutomationProperties.Name="浏览升级包目录" ToolTip="选择升级包目录"/>
+                  <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                    <Button x:Name="UpdateOnlyBtn" ToolTipService.ShowOnDisabled="True" Content="升级 1.5" Style="{StaticResource StepActionBtn}" Margin="6,0,0,0"/>
+                    <Button x:Name="UndoUpdateBtn" Content="撤销升级" Style="{StaticResource DangerGhostBtn}" Height="30"
+                            Padding="11,0" FontSize="12.5" Margin="6,0,0,0" ToolTipService.ShowOnDisabled="True"/>
+                  </StackPanel>
+                </Grid>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <!-- Step 3: SafeDisc Patch -->
+          <Grid Margin="0,0,0,10">
+            <Border Style="{StaticResource CardShadow}"/>
+            <Border Style="{StaticResource Card}">
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
+                  <Border Style="{StaticResource StepBadge}">
+                    <TextBlock Text="3" Foreground="#1D4ED8" FontWeight="Bold" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <TextBlock x:Name="UnpackStepTitle" Text="SafeDisc 补丁" Style="{StaticResource StepTitle}"/>
+                </StackPanel>
+                <Button x:Name="CleanExeBtn" Grid.Column="2" VerticalAlignment="Center" Style="{StaticResource SmallSecondaryBtn}"
+                        Height="30" Content="应用 SafeDisc 补丁" IsEnabled="False"/>
+              </Grid>
+            </Border>
+          </Grid>
+
+          <!-- Step 4: dgVoodoo2 -->
+          <Grid Margin="0,0,0,10">
+            <Border Style="{StaticResource CardShadow}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Border Style="{StaticResource StepBadge}">
+                    <TextBlock Text="4" Foreground="#1D4ED8" FontWeight="Bold" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <TextBlock x:Name="DgStepTitle" Text="安装 dgVoodoo2" Style="{StaticResource StepTitle}"/>
+                </StackPanel>
+
+                <StackPanel Margin="31,6,0,0">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="DgVoodooGroupTitle" Text="图形兼容层 v2.87.8" FontWeight="SemiBold" Foreground="#0F172A" FontSize="12"
+                               VerticalAlignment="Center"/>
+                    <Border x:Name="ArchSegment" Grid.Column="1" Background="#F1F5F9" BorderBrush="#E2E8F0" BorderThickness="1"
+                            CornerRadius="7" Height="30" Width="180">
+                      <UniformGrid Rows="1">
+                        <RadioButton x:Name="ArchAuto" ToolTip="按系统架构自动选择（推荐）" GroupName="PatchArch" Content="自动" Style="{StaticResource Segment}" FontSize="12" Padding="0"/>
+                        <RadioButton x:Name="ArchArm" ToolTip="ARM64 混合加速版（chpe_x86）" GroupName="PatchArch" Content="ARM64" Style="{StaticResource Segment}" FontSize="12" Padding="0"/>
+                        <RadioButton x:Name="ArchX86" ToolTip="通用 32 位 x86 版" GroupName="PatchArch" Content="x86" Style="{StaticResource Segment}" FontSize="12" Padding="0"/>
+                      </UniformGrid>
+                    </Border>
+                  </Grid>
+                  <Grid x:Name="DgPicker" Margin="0,6,0,0">
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                      <ColumnDefinition Width="Auto" SharedSizeGroup="SourceActions"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBox x:Name="DgPath" Style="{StaticResource PathBox}" Tag="选择 dgVoodoo2 的 ZIP 或解压目录（可选）"
+                             ToolTip="自动模式下留空即跳过。" Height="30" FontSize="12"/>
+                    <Button x:Name="DgBrowse" Grid.Column="1" Style="{StaticResource BrowseButton}"
+                            AutomationProperties.Name="浏览 dgVoodoo2 来源" ToolTip="选择 ZIP 文件或解压目录"/>
+                    <Button x:Name="DgInstallBtn" Grid.Column="2" ToolTipService.ShowOnDisabled="True" Style="{StaticResource StepActionBtn}"
+                            Margin="6,0,0,0" Content="安装 dgVoodoo2" IsEnabled="False"/>
+                  </Grid>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+
+          <!-- Step 5: Localization Patch -->
+          <Grid>
+            <Border Style="{StaticResource CardShadow}"/>
+            <Border Style="{StaticResource Card}">
+              <StackPanel>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                  <Border Style="{StaticResource StepBadge}">
+                    <TextBlock Text="5" Foreground="#1D4ED8" FontWeight="Bold" FontSize="11.5" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+                  <TextBlock x:Name="PatchStepTitle" Text="汉化补丁" Style="{StaticResource StepTitle}"/>
+                </StackPanel>
+
+                <StackPanel Margin="31,6,0,0">
+                  <CheckBox x:Name="ForceToggle" ToolTip="仅适用于官方 1.5，可能跳过部分补丁和备份检查" Style="{StaticResource Toggle}" Background="#D97706">
+                    <TextBlock x:Name="ForceTitleText" Text="强制安装" FontWeight="SemiBold" Foreground="#0F172A" FontSize="12.5" VerticalAlignment="Center"/>
+                  </CheckBox>
+                  <CheckBox x:Name="ShortcutToggle" ToolTip="在桌面创建指向游戏根目录启动器 ConflictZone_LaunchCN.exe 的快捷方式" Style="{StaticResource Toggle}" Margin="0,5,0,0">
+                    <TextBlock x:Name="ShortcutTitleText" Text="创建桌面快捷方式" FontWeight="SemiBold" Foreground="#0F172A" FontSize="12.5"/>
+                  </CheckBox>
+                  <CheckBox x:Name="ResetConfigToggle" ToolTip="用补丁自带的默认值覆盖 dgVoodoo.conf 和 hkcz.ini。" Content="修复时重置补丁配置" Style="{StaticResource Toggle}" Margin="0,5,0,0"
+                            Background="#D97706" FontSize="12.5" FontWeight="SemiBold" Foreground="#0F172A"/>
+                  <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
+                    <Button x:Name="RestoreEnglishBtn" Content="还原英文原版" Style="{StaticResource DangerGhostBtn}"
+                            ToolTip="使用备份恢复英文原版文件并移除汉化补丁" Margin="0,0,8,0" IsEnabled="False"/>
+                    <Button x:Name="InstallBtn" Style="{StaticResource PrimaryBtn}" MinWidth="136">
+                      <StackPanel Orientation="Horizontal">
+                        <TextBlock x:Name="InstallIcon" Style="{StaticResource Icon}" FontSize="13.5" Margin="0,0,7,0"/>
+                        <TextBlock x:Name="InstallText" Text="安装汉化补丁" VerticalAlignment="Center"/>
+                      </StackPanel>
+                    </Button>
+                  </StackPanel>
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </StackPanel>
+      </ScrollViewer>
+
+      <!-- Unified Status Bar -->
+      <Grid Grid.Row="1" Margin="18,2,18,12">
+        <Border Style="{StaticResource CardShadow}"/>
+        <Border x:Name="StatusBox" CornerRadius="10" BorderThickness="1" Padding="14,8,14,9"
+                Background="#F8FAFC" BorderBrush="#E2E8F0">
+          <StackPanel>
+            <Grid>
+              <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+              </Grid.ColumnDefinitions>
+              <TextBlock x:Name="StatusIcon" Style="{StaticResource Icon}" FontSize="15" VerticalAlignment="Top" Margin="0,1,10,0" Foreground="#475569"/>
+              <StackPanel Grid.Column="1">
+                <TextBlock x:Name="StatusTitle" FontWeight="SemiBold" FontSize="12.5" Foreground="#475569"/>
+                <TextBlock x:Name="StatusText" TextWrapping="Wrap" FontSize="12" Margin="0,1,0,0" Foreground="#475569"/>
+                <Button x:Name="SuggestBtn" Style="{StaticResource LinkBtn}" Margin="0,3,0,0" HorizontalAlignment="Left" Visibility="Collapsed" Foreground="#475569"/>
+                <TextBlock x:Name="VerifySummary" FontSize="11.5" TextWrapping="Wrap" Margin="0,3,0,0" Visibility="Collapsed"/>
+              </StackPanel>
+              <Button x:Name="LogToggleBtn" Grid.Column="2" Style="{StaticResource LinkBtn}" FontSize="11.5" Foreground="#475569"
+                      VerticalAlignment="Top" Margin="10,1,0,0" Content="详细日志"/>
+            </Grid>
+
+            <StackPanel x:Name="ProgressPanel" Visibility="Collapsed" Margin="0,6,0,0">
+              <Border Height="1" Background="#DCE3EC" Margin="0,0,0,6"/>
+              <Grid>
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/>
+                  <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+                <Border Style="{StaticResource StepBadge}" x:Name="ProgressBadge" VerticalAlignment="Top">
+                  <TextBlock x:Name="ProgressIcon" Style="{StaticResource Icon}" FontSize="11.5" HorizontalAlignment="Center"
+                             Foreground="#1D4ED8" RenderTransformOrigin="0.5,0.5"/>
+                </Border>
+                <StackPanel Grid.Column="1" Margin="9,0,0,0">
+                  <Grid>
+                    <Grid.ColumnDefinitions>
+                      <ColumnDefinition Width="*"/>
+                      <ColumnDefinition Width="Auto"/>
+                      <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+                    <TextBlock x:Name="ProgressTitle" Text="操作进度" Style="{StaticResource StepTitle}" Margin="0"/>
+                    <Button x:Name="GoToCampaignBtn" Content="前往战役任务 →" Grid.Column="1" Style="{StaticResource LinkBtn}" FontSize="12"
+                            Margin="0,0,10,0" VerticalAlignment="Center" Visibility="Collapsed"/>
+                    <TextBlock x:Name="ProgressPct" Grid.Column="2" FontSize="13" FontWeight="SemiBold" Foreground="#0F172A" VerticalAlignment="Center"/>
+                  </Grid>
+                  <ProgressBar x:Name="Bar" Style="{StaticResource SlimProgress}" Minimum="0" Maximum="100" Margin="0,5,0,0"/>
+                  <TextBlock x:Name="ProgressDetail" Style="{StaticResource Secondary}" Margin="0,4,0,0" FontSize="11.5"
+                             TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Visibility="Collapsed"/>
+                </StackPanel>
+              </Grid>
+            </StackPanel>
+
+            <Border x:Name="LogPanel" Visibility="Collapsed" Margin="0,6,0,0">
+              <TextBox x:Name="LogBox" IsReadOnly="True" Height="96" Padding="8,6"
+                       FontFamily="Cascadia Mono, Consolas" FontSize="11.5" Foreground="#334155"
+                       Background="#F8FAFC" BorderBrush="#E2E8F0" BorderThickness="1"
+                       TextWrapping="NoWrap" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto"/>
+            </Border>
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </Grid>
+
+  <!-- ================= CONTEXTUAL FOOTER ================= -->
+  <Border x:Name="ContextualFooter" Grid.Row="3" Background="White" BorderBrush="#E2E8F0" BorderThickness="0,1,0,0" Padding="18,11,18,12">
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+      <Button x:Name="CancelBtn" Content="退出" Style="{StaticResource SecondaryBtn}" MinWidth="74" IsCancel="True"/>
+      <Button x:Name="LaunchBtn" ToolTipService.ShowOnDisabled="True" Style="{StaticResource PrimaryBtn}" MinWidth="128" Margin="8,0,0,0" IsDefault="True">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Style="{StaticResource Icon}" Text="&#xE768;" FontSize="12.5" Margin="0,0,7,0"/>
+          <TextBlock x:Name="LaunchBtnText" Text="启动游戏" VerticalAlignment="Center"/>
+        </StackPanel>
+      </Button>
+    </StackPanel>
+  </Border>
+
+  <!-- ================= DRAG & DROP OVERLAY ================= -->
+  <Grid x:Name="DropOverlay" Grid.RowSpan="4" Background="#E61E3A8A" Visibility="Collapsed" IsHitTestVisible="False">
+    <Rectangle Margin="22" RadiusX="16" RadiusY="16" Stroke="#BFDBFE" StrokeThickness="2" StrokeDashArray="6 4"/>
+    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+      <TextBlock Style="{StaticResource Icon}" Text="&#xE8B7;" FontSize="54" Foreground="White" HorizontalAlignment="Center"/>
+      <TextBlock x:Name="DropOverlayText" Text="松开鼠标以选择游戏目录、升级包或 dgVoodoo2" Foreground="White" FontSize="20" FontWeight="SemiBold" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+    </StackPanel>
+  </Grid>
+</Grid>
